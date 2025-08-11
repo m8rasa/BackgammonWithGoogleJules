@@ -1,0 +1,6 @@
+@Backgammon.API_HostAddress = http://localhost:5235
+
+GET {{Backgammon.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
