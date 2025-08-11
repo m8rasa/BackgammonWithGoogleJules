@@ -1,8 +1,5 @@
-using Backgammon.API.Hubs;
 using Backgammon.API.Models;
 using Backgammon.API.Services;
-using Microsoft.AspNetCore.SignalR;
-using Moq;
 using System;
 using Xunit;
 
@@ -10,17 +7,11 @@ namespace Backgammon.API.Tests
 {
     public class GameServiceTests
     {
-        private readonly Mock<IHubContext<GameHub>> _hubContextMock;
         private readonly GameService _gameService;
 
         public GameServiceTests()
         {
-            _hubContextMock = new Mock<IHubContext<GameHub>>();
-            var mockClients = new Mock<IHubClients>();
-            var mockClientProxy = new Mock<IClientProxy>();
-            mockClients.Setup(clients => clients.Group(It.IsAny<string>())).Returns(mockClientProxy.Object);
-            _hubContextMock.Setup(x => x.Clients).Returns(mockClients.Object);
-            _gameService = new GameService(_hubContextMock.Object);
+            _gameService = new GameService();
         }
 
         [Fact]

@@ -1,5 +1,4 @@
 using Backgammon.API.Services;
-using Backgammon.API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +8,6 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -23,6 +21,5 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapControllers();
-app.MapHub<GameHub>("/gamehub");
 
 app.Run();
